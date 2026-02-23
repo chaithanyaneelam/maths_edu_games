@@ -25,5 +25,21 @@ class HomePageBloc extends Bloc<HomePageEvent, HomePageState> {
       );
       emit(HomePageLoaded(topics: games));
     });
+
+    on<SelectCategory>((event, emit) {
+      final allGames = GameRepository.getGames();
+
+      final filteredGames = allGames
+          .where((game) => game.category == event.categoryName)
+          .toList();
+      emit(HomePageLoaded(topics: filteredGames));
+    });
+
+    on<SelectGameByUrl>((event, emit) {
+      emit(HomePageTopicRedirect(gameUrl: event.url, gameName: event.name));
+
+      final games = GameRepository.getGames();
+      emit(HomePageLoaded(topics: games));
+    });
   }
 }

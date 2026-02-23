@@ -16,3 +16,17 @@ class SelectGameByIndex extends HomePageEvent {
   @override
   List<Object?> get props => [index];
 }
+
+class SelectGameByUrl extends HomePageEvent {
+  final String url;
+  final String name;
+
+  const SelectGameByUrl({required this.url, required this.name});
+  @override
+  List<Object?> get props => [url, name];
+}
+
+class SelectCategory extends HomePageEvent {
+  final String categoryName;
+  SelectCategory({required this.categoryName});
+}
